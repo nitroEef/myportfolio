@@ -1,0 +1,236 @@
+/* ---------------------------------------------
+   Tokens (shared with Header, Hero & About)
+--------------------------------------------- */
+:root {
+  --bg: #0e1a15;
+  --surface: #16261f;
+  --surface-soft: #1c2e25;
+  --text: #f3ecdc;
+  --muted: #8fa396;
+
+  --gold: #cda35b;
+  --emerald: #3f8f6c;
+
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --font-body: 'Sora', 'Segoe UI', sans-serif;
+}
+
+/* ---------------------------------------------
+   Section shell
+--------------------------------------------- */
+.skills {
+  position: relative;
+  overflow: hidden;
+
+  background: var(--bg);
+  padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 3.5rem);
+}
+
+.skills-glow {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  top: -160px;
+  left: -140px;
+  border-radius: 50%;
+  background: var(--emerald);
+  filter: blur(130px);
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.skills-inner {
+  position: relative;
+  z-index: 1;
+
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------
+   Eyebrow / heading (shared pattern)
+--------------------------------------------- */
+.skills-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  margin: 0 0 1.25rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(63, 143, 108, 0.35);
+  border-radius: 999px;
+
+  color: var(--emerald);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(63, 143, 108, 0.2);
+}
+
+.skills-title {
+  max-width: 30ch;
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.skills-highlight {
+  color: var(--gold);
+}
+
+.skills-subtext {
+  max-width: 54ch;
+  margin: 0 0 2.75rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* ---------------------------------------------
+   Package cards grid
+--------------------------------------------- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.pkg-card {
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 1px solid rgba(205, 163, 91, 0.18);
+  background: var(--surface);
+  box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.pkg-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(205, 163, 91, 0.4);
+}
+
+.pkg-card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  padding: 0.9rem 1.1rem;
+  background: var(--surface-soft);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pkg-card-title {
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.pkg-card-file {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.pkg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.9rem 1.1rem 1.1rem;
+}
+
+.pkg-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(243, 236, 220, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.pkg-item:last-child {
+  border-bottom: none;
+}
+
+.pkg-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--emerald);
+}
+
+.pkg-name {
+  color: var(--text);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pkg-tag {
+  color: var(--gold);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------
+   Responsive
+--------------------------------------------- */
+@media (max-width: 1080px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-title {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 280px) {
+  .skills {
+    padding: 2.5rem 0.65rem;
+  }
+
+  .skills-title {
+    font-size: 1.35rem;
+  }
+
+  .skills-eyebrow {
+    font-size: 0.65rem;
+    padding: 0.3rem 0.6rem;
+  }
+
+  .pkg-item {
+    font-size: 0.74rem;
+  }
+}
+
+/* ---------------------------------------------
+   Reduced motion
+--------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .pkg-card {
+    transition: none;
+  }
+}

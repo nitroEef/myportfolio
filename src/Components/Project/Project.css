@@ -1,0 +1,444 @@
+/* ---------------------------------------------
+   Tokens
+--------------------------------------------- */
+:root {
+  --bg: #0e1a15;
+  --surface: #16261f;
+  --surface-soft: #1c2e25;
+  --text: #f3ecdc;
+  --muted: #8fa396;
+
+  --gold: #cda35b;
+  --emerald: #3f8f6c;
+
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --font-body: 'Sora', 'Segoe UI', sans-serif;
+}
+
+/* ---------------------------------------------
+   Section shell
+--------------------------------------------- */
+.projects {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 3.5rem);
+}
+
+.projects-glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  top: -200px;
+  right: -160px;
+  border-radius: 50%;
+  background: var(--gold);
+  filter: blur(140px);
+  opacity: 0.22;
+  pointer-events: none;
+  animation: glow-pulse 7s ease-in-out infinite;
+}
+
+.projects-glow-alt {
+  top: auto;
+  right: auto;
+  bottom: -220px;
+  left: -160px;
+  background: var(--emerald);
+  animation-duration: 9s;
+  animation-delay: 1.5s;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.16; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.15); }
+}
+
+.projects-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------
+   Eyebrow / heading
+--------------------------------------------- */
+.projects-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(63, 143, 108, 0.35);
+  border-radius: 999px;
+  color: var(--emerald);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(63, 143, 108, 0.2);
+  animation: dot-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(63, 143, 108, 0.2); }
+  50% { box-shadow: 0 0 0 7px rgba(63, 143, 108, 0.05); }
+}
+
+.projects-title {
+  max-width: 30ch;
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.projects-highlight {
+  background: linear-gradient(90deg, var(--gold), #f3d999, var(--emerald), var(--gold));
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+  to { background-position: 300% center; }
+}
+
+.projects-subtext {
+  max-width: 54ch;
+  margin: 0 0 2.75rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* ---------------------------------------------
+   Grid + stagger (pure CSS, nth-child based)
+--------------------------------------------- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.project-card {
+  perspective: 1000px;
+  opacity: 0;
+  animation: card-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.project-card:nth-child(1) { animation-delay: 0.1s; }
+.project-card:nth-child(2) { animation-delay: 0.22s; }
+.project-card:nth-child(3) { animation-delay: 0.34s; }
+.project-card:nth-child(4) { animation-delay: 0.46s; }
+.project-card:nth-child(5) { animation-delay: 0.58s; }
+.project-card:nth-child(6) { animation-delay: 0.7s; }
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------------------------------------------
+   Glass card with glittering rotating edge
+--------------------------------------------- */
+.project-card-glass {
+  position: relative;
+  box-sizing: border-box;
+  border-radius: 16px;
+  overflow: hidden;
+
+  background: rgba(22, 38, 31, 0.55);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+
+  box-shadow:
+    0 1px 1px rgba(255, 255, 255, 0.06) inset,
+    0 25px 50px -22px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(243, 236, 220, 0.06);
+
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s ease;
+}
+
+/* rotating conic-gradient edge — the "glitter" */
+.project-card-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: 16px;
+
+  background: conic-gradient(
+    from 0deg,
+    var(--gold),
+    transparent 25%,
+    transparent 50%,
+    var(--emerald),
+    transparent 75%,
+    var(--gold)
+  );
+
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  opacity: 0;
+  animation: rotate-edge 4s linear infinite;
+  animation-play-state: paused;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+/* soft glass sheen sweep */
+.project-card-glass::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent,
+    rgba(255, 255, 255, 0.14),
+    transparent
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  transition: left 0.9s ease;
+}
+
+@keyframes rotate-edge {
+  to { transform: rotate(360deg); }
+}
+
+.project-card:hover .project-card-glass {
+  transform: translateY(-10px);
+  box-shadow:
+    0 1px 1px rgba(255, 255, 255, 0.1) inset,
+    0 35px 60px -20px rgba(0, 0, 0, 0.7),
+    0 0 30px -4px rgba(205, 163, 91, 0.35),
+    0 0 45px -10px rgba(63, 143, 108, 0.3);
+}
+
+.project-card:hover .project-card-glass::before {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+.project-card:hover .project-card-glass::after {
+  left: 130%;
+}
+
+/* ---------------------------------------------
+   Tab header
+--------------------------------------------- */
+.project-tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.1rem;
+  background: rgba(28, 46, 37, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.project-tab-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 0 rgba(63, 143, 108, 0.6);
+}
+
+.project-card:hover .project-tab-dot {
+  animation: dot-blink 1.3s ease-in-out infinite;
+}
+
+@keyframes dot-blink {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(63, 143, 108, 0.55); transform: scale(1); }
+  50% { box-shadow: 0 0 0 6px rgba(63, 143, 108, 0); transform: scale(1.2); }
+}
+
+.project-tab-name {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.project-tab-ext {
+  color: var(--gold);
+}
+
+/* ---------------------------------------------
+   Body
+--------------------------------------------- */
+.project-body {
+  position: relative;
+  z-index: 1;
+  padding: 1.3rem 1.4rem 1.6rem;
+}
+
+.project-name {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 600;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.project-card:hover .project-name {
+  color: var(--gold);
+  text-shadow: 0 0 18px rgba(205, 163, 91, 0.4);
+}
+
+.project-description {
+  margin: 0 0 1.15rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.3rem;
+}
+
+.project-tag {
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(205, 163, 91, 0.08);
+  border: 1px solid rgba(205, 163, 91, 0.28);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-tag:hover {
+  transform: translateY(-4px) scale(1.06);
+  background: rgba(205, 163, 91, 0.16);
+  box-shadow: 0 6px 16px -6px rgba(205, 163, 91, 0.5);
+}
+
+/* ---------------------------------------------
+   Links
+--------------------------------------------- */
+.project-links {
+  display: flex;
+  gap: 1.4rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid rgba(243, 236, 220, 0.08);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  position: relative;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.project-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--gold), var(--emerald));
+  box-shadow: 0 0 8px rgba(205, 163, 91, 0.6);
+  transition: width 0.35s ease;
+}
+
+.project-link svg {
+  font-size: 0.75rem;
+  transition: transform 0.35s ease;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  color: var(--gold);
+}
+
+.project-link:hover::after,
+.project-link:focus-visible::after {
+  width: 100%;
+}
+
+.project-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.project-link:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------
+   Responsive
+--------------------------------------------- */
+@media (max-width: 1080px) {
+  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .projects-grid { grid-template-columns: 1fr; }
+  .projects-title { font-size: 1.6rem; }
+}
+
+@media (max-width: 280px) {
+  .projects { padding: 2.5rem 0.65rem; }
+  .projects-title { font-size: 1.35rem; }
+  .projects-eyebrow { font-size: 0.65rem; padding: 0.3rem 0.6rem; }
+  .project-body { padding: 1rem; }
+}
+
+/* ---------------------------------------------
+   Reduced motion
+--------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .projects-glow,
+  .eyebrow-dot,
+  .project-card,
+  .project-card-glass::before,
+  .project-tab-dot,
+  .projects-highlight {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .project-card-glass,
+  .project-name,
+  .project-tag,
+  .project-link,
+  .project-link::after,
+  .project-link svg {
+    transition: none !important;
+  }
+}

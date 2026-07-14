@@ -1,0 +1,29 @@
+:root{
+ --bg:#0e1a15;--surface:#16261f;--text:#f3ecdc;--muted:#8fa396;
+ --gold:#cda35b;--emerald:#3f8f6c;
+}
+.contact{position:relative;background:var(--bg);padding:6rem 1.2rem;overflow:hidden}
+.contact-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.glow{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(120px);opacity:.18}
+.glow1{background:var(--gold);top:-150px;right:-120px}
+.glow2{background:var(--emerald);bottom:-180px;left:-140px}
+.badge{display:inline-flex;gap:.6rem;padding:.55rem 1rem;border:1px solid rgba(63,143,108,.4);border-radius:999px;color:var(--emerald)}
+.dot{width:8px;height:8px;background:var(--emerald);border-radius:50%;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.5}}
+.contact-info h2{font-size:clamp(2.2rem,5vw,3.5rem);color:var(--text)}
+.contact-info h2 span{color:var(--gold)}
+.contact-info p,.info-item{color:var(--muted);margin:1rem 0}
+.info-item{display:flex;gap:.8rem;align-items:center}
+.socials{display:flex;gap:1rem;margin-top:2rem}
+.socials a{width:45px;height:45px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--text);text-decoration:none;transition:.3s}
+.socials a:hover{background:var(--gold);color:#111;transform:translateY(-4px)}
+.contact-card{background:rgba(22,38,31,.6);backdrop-filter:blur(18px);padding:2rem;border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.field{position:relative;margin-bottom:1.6rem}
+.field input,.field textarea{width:100%;padding:1rem;background:#11201a;border:1px solid rgba(255,255,255,.08);border-radius:10px;color:var(--text);outline:none}
+.field label{position:absolute;left:1rem;top:1rem;color:var(--muted);transition:.25s;background:#11201a;padding:0 .25rem}
+.field input:focus,.field textarea:focus{border-color:var(--emerald)}
+.field input:focus+label,.field textarea:focus+label,
+.field input:valid+label,.field textarea:valid+label{top:-.6rem;font-size:.75rem;color:var(--gold)}
+button{width:100%;padding:1rem;border:none;border-radius:10px;background:linear-gradient(90deg,var(--gold),#e6c17c);font-weight:700;cursor:pointer;display:flex;justify-content:center;gap:.6rem}
+button:hover{transform:translateY(-2px)}
+@media(max-width:900px){.contact-inner{grid-template-columns:1fr}.contact-info{text-align:center}.info-item,.socials{justify-content:center}}
