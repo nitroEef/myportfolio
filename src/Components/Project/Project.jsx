@@ -4,53 +4,45 @@ import { FaArrowUpRightFromSquare, FaGithub } from 'react-icons/fa6';
 
 const projects = [
   {
-    name: 'TaskFlow',
-    ext: '.app',
-    description: 'A drag-and-drop task manager with real-time sync across devices.',
-    stack: ['React', 'Firebase', 'CSS'],
-    live: 'https://example.com',
-    code: 'https://github.com',
-  },
-  {
-    name: 'Weatherly',
-    ext: '.app',
-    description: 'A minimal weather dashboard with hourly forecasts and saved locations.',
-    stack: ['React', 'OpenWeather API'],
-    live: 'https://example.com',
-    code: 'https://github.com',
-  },
-  {
-    name: 'Storefront',
-    ext: '.shop',
-    description: 'A responsive e-commerce storefront with cart, checkout, and filters.',
-    stack: ['Next.js', 'Stripe', 'Sass'],
-    live: 'https://example.com',
-    code: 'https://github.com',
-  },
-  {
-    name: 'DevNotes',
-    ext: '.md',
-    description: 'A markdown-based note-taking app with tags, search, and dark mode.',
-    stack: ['React', 'IndexedDB'],
-    live: 'https://example.com',
-    code: 'https://github.com',
-  },
-  {
-    name: 'Portfolio v1',
-    ext: '.site',
-    description: 'My first portfolio build — where I learned to care about animation timing.',
-    stack: ['HTML', 'CSS', 'JS'],
-    live: 'https://example.com',
-    code: 'https://github.com',
-  },
-  {
-    name: 'Chatly',
+    name: 'Thoughtful Nurse',
     ext: '.io',
-    description: 'A real-time chat app with rooms, typing indicators, and read receipts.',
-    stack: ['React', 'Socket.io', 'Node'],
+    description: 'A portfolio about a nurse that educates female children and their prain on period/hygiene education.',
+    stack: ['React', 'CSS'],
     live: 'https://example.com',
     code: 'https://github.com',
   },
+  {
+    name: 'Booseere',
+    ext: '.io',
+    description: 'A financial app for a cooperative.',
+    stack: ['React', 'css'],
+    live: 'https://example.com',
+    code: 'https://github.com',
+  },
+  {
+    name: 'Mika water solution',
+    ext: '.io',
+    description: 'A portfolio that showcase the plumbing service of one of the best plumbing company in Abuja.',
+    stack: ['React', 'Css'],
+    live: 'https://example.com',
+    code: 'https://github.com',
+  },
+  {
+    name: 'Scitech',
+    ext: '.com.ng',
+    description: 'a portfolio for a labolatory/consulting company',
+    stack: ['React', 'css'],
+    live: 'https://example.com',
+    code: 'https://github.com',
+  },
+  {
+    name: 'Ilobu Tilers Association',
+    ext: '.com.ng',
+    description: 'My first portfolio build — where I learned to care about animation timing.',
+    stack: ['React', 'css'],
+    live: 'https://example.com',
+    code: 'https://github.com',
+  }
 ];
 
 const Projects = () => {

@@ -5,7 +5,7 @@ import About from '../Components/About/About';
 import Skills from '../Components/Skills/Skills';
 import Project from '../Components/Project/Project';
 import Contact from '../Components/Contact/Contact';
-// import Footer from './Footer';
+import Footer from '../Components/Footer/Footer';
 // import './HomePage.css';
 
 const HomePage = () => {
@@ -35,7 +35,7 @@ const HomePage = () => {
         </section>    
       </main>- 
 
-      {/* <Footer /> */}
+       <Footer /> 
     </div>
   );
 };

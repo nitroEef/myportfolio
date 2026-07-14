@@ -1,0 +1,202 @@
+.footer {
+  background: linear-gradient(
+    135deg,
+    #cda35b,
+    #b8893f
+  );
+  color: #140c0c;
+  padding: 80px 8% 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* decorative glow */
+.footer::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.18);
+  border-radius: 50%;
+  top: -120px;
+  right: -80px;
+  filter: blur(40px);
+}
+
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+
+/* Brand */
+
+.footer-brand h2 {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #140c0c;
+}
+
+
+.footer-brand p {
+  color: rgba(20,12,12,0.75);
+  max-width: 340px;
+  line-height: 1.8;
+  margin-top: 15px;
+  font-size: 15px;
+}
+
+
+/* Links */
+
+.footer-links {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+
+.footer-links a {
+  color: #201515;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: .3s ease;
+}
+
+
+.footer-links a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: #140c0c;
+  bottom: -6px;
+  left: 0;
+  transition: .3s;
+}
+
+
+.footer-links a:hover::after {
+  width:100%;
+}
+
+
+.footer-links a:hover {
+  transform: translateY(-3px);
+}
+
+
+/* Social icons */
+
+.footer-socials {
+  display: flex;
+  gap: 18px;
+}
+
+
+.footer-socials a {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  color:#140c0c;
+
+  background:rgba(255,255,255,0.35);
+  backdrop-filter:blur(10px);
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,0.15);
+
+  transition:.35s;
+}
+
+
+.footer-socials a:hover {
+
+  background:#140c0c;
+  color:#cda35b;
+
+  transform:
+  translateY(-8px)
+  rotate(8deg);
+
+}
+
+
+/* Bottom */
+
+.footer-bottom {
+
+  margin-top:60px;
+  padding-top:25px;
+
+  text-align:center;
+
+  border-top:
+  1px solid rgba(20,12,12,0.25);
+
+}
+
+
+.footer-bottom p {
+
+  color:rgba(20,12,12,0.65);
+
+  font-size:14px;
+
+}
+
+
+.heart {
+
+  color:#8b0000;
+  margin:0 6px;
+
+}
+
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.footer{
+padding:60px 6% 25px;
+}
+
+
+.footer-container{
+
+flex-direction:column;
+text-align:center;
+
+}
+
+
+.footer-brand p{
+margin:auto;
+}
+
+
+.footer-links{
+justify-content:center;
+gap:20px;
+}
+
+
+.footer-socials{
+margin-top:10px;
+}
+
+}

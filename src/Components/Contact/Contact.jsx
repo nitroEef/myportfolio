@@ -13,8 +13,8 @@ export default function Contact(){
           <h2>Let's build something <span>amazing.</span></h2>
           <p>Have a project, startup or idea? I'd love to hear about it.</p>
 
-          <div className="info-item"><FaEnvelope/> your@email.com</div>
-          <div className="info-item"><FaPhone/> +234 xxx xxx xxxx</div>
+          <div className="info-item"><FaEnvelope/> ajibadelateef17@gmail.com</div>
+          <div className="info-item"><FaPhone/> +2348136340736</div>
           <div className="info-item"><FaLocationDot/> Nigeria</div>
 
           <div className="socials">

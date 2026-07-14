@@ -9,7 +9,6 @@ const skillGroups = [
       { name: 'react', tag: '^18.2' },
       { name: 'javascript', tag: 'es2023' },
       { name: 'css3 / sass', tag: 'modern' },
-      { name: 'next.js', tag: '^14' },
     ],
   },
   {
@@ -29,7 +28,6 @@ const skillGroups = [
       { name: 'responsive design', tag: 'mobile-first' },
       { name: 'accessibility', tag: 'wcag 2.1' },
       { name: 'design systems', tag: 'tokens' },
-      { name: 'motion & micro-ux', tag: 'subtle' },
     ],
   },
   {

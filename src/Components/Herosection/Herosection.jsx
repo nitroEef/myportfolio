@@ -48,15 +48,15 @@ const Hero = () => {
           <h1 className="hero-title">
             Hi, I'm <span className="hero-name">Lateef</span>
             <br />
-            I build <span className="hero-typewriter">
+            Your confidential <span className="hero-typewriter">
               {displayText}
               <span className="typewriter-cursor" aria-hidden="true" />
             </span>
           </h1>
 
           <p className="hero-subtext">
-            I design and build fast, accessible interfaces that turn ideas into
-            products people enjoy using — from pixel-perfect layouts to the
+            I design and build fast... accessible interfaces that turn ideas into
+            products people enjoy using...from pixel-perfect layouts to the
             logic that powers them.
           </p>
 
